@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEMUR.LY — Сжиматель ссылок с характером</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>LEMUR<span>.LY</span></h1>
+    <p>Скармливайте длинные ссылки — получайте компактный результат</p>
+  </header>
+
+  <main class="stage">
+    <div class="lemur-wrapper" id="lemurWrapper">
+
+      <!-- Форма ввода слева (рядом со ртом) -->
+      <form class="input-zone" id="shortenForm" novalidate>
+        <label for="longUrl">Вставьте длинную ссылку:</label>
+        <input
+          type="url"
+          id="longUrl"
+          class="url-input"
+          placeholder="https://example.com/very-long-link..."
+          required
+        >
+        <button type="submit" id="shortenBtn" class="shorten-btn">Сократить</button>
+        <div id="errorMessage" class="error-message" role="alert"></div>
+      </form>
+
+      <!-- Летящая капсула со ссылкой -->
+      <div id="flyingLink" class="flying-link"></div>
+
+      <!-- Слой 1: Лемур -->
+      <img src="assets/lemur.png" alt="Лемур" class="lemur-img">
+
+      <!-- Слой 2: Раскрытый ореол -->
+      <img src="assets/hole.png" alt="" id="holeOverlay" class="hole-overlay" aria-hidden="true">
+
+      <!-- Вылетающая карточка с сокращённой ссылкой -->
+      <div id="outputZone" class="output-zone">
+        <a href="#" id="shortUrlResult" class="short-url-text" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" id="copyBtn" class="copy-btn">Копировать</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

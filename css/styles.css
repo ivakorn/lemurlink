@@ -1,0 +1,354 @@
+:root {
+  --bg-color: #f8fafc;
+  --primary: #ff5722;
+  --primary-hover: #e64a19;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --error-color: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 24px 16px;
+}
+
+/* Шапка */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.header h1 span {
+  color: var(--primary);
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-top: 8px;
+}
+
+/* Сцена */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Контейнер персонажа с фиксированной пропорцией 3:2 */
+.lemur-wrapper {
+  position: relative;
+  width: 650px;
+  aspect-ratio: 3 / 2;
+  user-select: none;
+}
+
+.lemur-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  /* Скрывает белый фон при наложении на светлую страницу */
+  mix-blend-mode: multiply;
+}
+
+/* Ореол раскрытого отверстия */
+.hole-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 67.5% 60%;
+  transform: scale(0.1);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+  z-index: 5;
+  /* Обрезает возможные белые края вокруг ореола */
+  clip-path: circle(14.5% at 67.5% 60%);
+}
+
+.hole-overlay.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Левая карточка ввода */
+.input-zone {
+  position: absolute;
+  left: -195px;
+  top: 120px;
+  width: 300px;
+  background: var(--card-bg);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  border: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.input-zone label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.url-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.url-input:focus {
+  border-color: var(--primary);
+}
+
+.url-input.invalid {
+  border-color: var(--error-color);
+  animation: inputShake 0.35s ease;
+}
+
+@keyframes inputShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.shorten-btn {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.shorten-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.shorten-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.shorten-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.error-message {
+  font-size: 0.8rem;
+  color: var(--error-color);
+  min-height: 16px;
+  display: none;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+/* Летящая текстовая капсула */
+.flying-link {
+  position: absolute;
+  left: -140px;
+  top: 170px;
+  background: var(--text-dark);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 15;
+}
+
+@keyframes flyToMouth {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(230px, -18px) scale(0.75) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(315px, 12px) scale(0.15) rotate(-25deg);
+  }
+}
+
+.animate-eat {
+  animation: flyToMouth 0.75s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+/* Анимация переваривания */
+@keyframes digestShake {
+  0%, 100% { transform: scale(1, 1); }
+  25% { transform: scale(1.025, 0.975); }
+  50% { transform: scale(0.975, 1.025); }
+  75% { transform: scale(1.015, 0.985); }
+}
+
+.digesting {
+  animation: digestShake 0.45s ease-in-out infinite;
+}
+
+/* Правая карточка с результатом */
+.output-zone {
+  position: absolute;
+  left: 435px;
+  top: 245px;
+  background: var(--card-bg);
+  padding: 12px 16px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 20;
+  opacity: 0;
+  transform: translate(0, 0) scale(0.1);
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+.output-zone.popped {
+  opacity: 1;
+  transform: translate(150px, 12px) scale(1);
+  pointer-events: auto;
+}
+
+.short-url-text {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.short-url-text:hover {
+  text-decoration: underline;
+}
+
+.copy-btn {
+  background: #f1f5f9;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-dark);
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.copy-btn:hover {
+  background: #e2e8f0;
+}
+
+.copy-btn.copied {
+  background: #bbf7d0;
+  color: #166534;
+}
+
+/* Адаптив под планшеты и смартфоны */
+@media (max-width: 1080px) {
+  .stage {
+    min-height: auto;
+  }
+
+  .lemur-wrapper {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    aspect-ratio: auto;
+  }
+
+  .input-zone {
+    position: static;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 16px;
+  }
+
+  .lemur-img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .hole-overlay {
+    display: none; /* На узком экране используем упрощённый выезд карточки */
+  }
+
+  .flying-link {
+    left: 50%;
+    top: 90px;
+    transform: translateX(-50%);
+  }
+
+  @keyframes flyToMouth {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-110%, 110px) scale(0.2);
+    }
+  }
+
+  .output-zone {
+    position: static;
+    margin-top: 16px;
+    transform: scale(0.9);
+  }
+
+  .output-zone.popped {
+    transform: scale(1);
+  }
+}
